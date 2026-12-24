@@ -312,7 +312,7 @@ class CommonWebViewAppBar extends StatelessWidget implements PreferredSizeWidget
       final Uri uri = Uri.parse(url);
       try {
         OXNavigator.pop(context);
-        await launchUrl(uri);
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
       } catch (e) {
         print(e.toString()+'Cannot open $url');
       }
