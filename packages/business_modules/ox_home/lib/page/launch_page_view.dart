@@ -81,6 +81,7 @@ class LaunchPageViewState extends State<LaunchPageView> {
 
     final data = await rootBundle.load(animPath);
     final file = RiveFile.import(data);
+    if (!mounted) return;
     final artboard = file.mainArtboard;
 
     StateMachineController? controller =
@@ -102,9 +103,9 @@ class LaunchPageViewState extends State<LaunchPageView> {
   }
 
   void _onLoaded() async {
-    // Start-up auto-login now runs alongside this animation.
+    // Routing needs the first frame; the animation plays only while auto-login runs.
     await Future.wait([
-      Future.delayed(const Duration(milliseconds: 2500)),
+      WidgetsBinding.instance.endOfFrame,
       OXUserInfoManager.sharedInstance.localDataReady,
     ]);
     if (!mounted) return;
