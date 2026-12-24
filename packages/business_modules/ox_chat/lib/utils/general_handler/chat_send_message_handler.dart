@@ -498,6 +498,7 @@ extension ChatMessageSendEx on ChatGeneralHandler {
     }
 
     UploadManager.shared.prepareUploadStream(fileId, otherUser?.pubKey);
+    Future<void>? uploadFinished;
     await _sendMessageHandler(
       context: context,
       content: content,
@@ -507,6 +508,8 @@ extension ChatMessageSendEx on ChatGeneralHandler {
       decryptSecret: encryptedKey,
       decryptNonce: encryptedNonce,
       sendActionFinishHandler: (sendMessage) {
+        final uploadCompleter = Completer<void>();
+        uploadFinished = uploadCompleter.future;
         UploadManager.shared.uploadFile(
           fileType: FileType.image,
           filePath: filePath!,
@@ -516,6 +519,7 @@ extension ChatMessageSendEx on ChatGeneralHandler {
           encryptedNonce: encryptedNonce,
           autoStoreImage: false,
           completeCallback: (uploadResult, isFromCache) async {
+            uploadCompleter.complete();
             var imageURL = uploadResult.url;
             if (!uploadResult.isSuccess || imageURL.isEmpty) {
               dataController.removeMessage(message: sendMessage);
@@ -553,6 +557,8 @@ extension ChatMessageSendEx on ChatGeneralHandler {
         );
       },
     );
+    // Several files are sent one after another, so they arrive in the order picked.
+    await uploadFinished;
   }
 
   void sendImageMessageWithURL({
@@ -765,6 +771,7 @@ extension ChatMessageSendEx on ChatGeneralHandler {
     if (content.isEmpty) return;
 
     UploadManager.shared.prepareUploadStream(fileId, otherUser?.pubKey);
+    Future<void>? uploadFinished;
     await _sendMessageHandler(
       context: context,
       content: content,
@@ -773,6 +780,8 @@ extension ChatMessageSendEx on ChatGeneralHandler {
       decryptSecret: encryptedKey,
       decryptNonce: encryptedNonce,
       sendActionFinishHandler: (sendMessage) {
+        final uploadCompleter = Completer<void>();
+        uploadFinished = uploadCompleter.future;
         UploadManager.shared.uploadFile(
           fileType: FileType.video,
           filePath: videoPath!,
@@ -781,6 +790,7 @@ extension ChatMessageSendEx on ChatGeneralHandler {
           encryptedKey: encryptedKey,
           encryptedNonce: encryptedNonce,
           completeCallback: (uploadResult, isFromCache) async {
+            uploadCompleter.complete();
             var videoURL = uploadResult.url;
             if (!uploadResult.isSuccess || videoURL.isEmpty) {
               dataController.removeMessage(message: sendMessage);
@@ -827,6 +837,8 @@ extension ChatMessageSendEx on ChatGeneralHandler {
         );
       },
     );
+    // Several files are sent one after another, so they arrive in the order picked.
+    await uploadFinished;
   }
 
   void sendVideoMessageWithURL({
