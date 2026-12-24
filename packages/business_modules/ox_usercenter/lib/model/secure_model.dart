@@ -72,6 +72,15 @@ class SecureModel {
       }
     }
 
+    settingModelList.add(SecureModel(
+      iconName: 'icon_settings_chat.png',
+      title: 'ox_usercenter.link_previews',
+      isShowSwitch: true,
+      switchValue: UserConfigTool.linkPreviewsEnabled,
+      showArrow: false,
+      settingItemType: SecureItemType.linkPreviews,
+    ));
+
     ProxySettings proxyInfo = Config.sharedInstance.getProxy();
     
     // Add Tor Network switch first
@@ -129,4 +138,5 @@ enum SecureItemType {
   secureWithPasscode,
   secureWithFaceID,
   secureWithFingerprint,
+  linkPreviews,
 }

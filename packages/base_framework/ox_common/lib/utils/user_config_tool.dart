@@ -18,6 +18,10 @@ class UserConfigTool{
     return OXUserInfoManager.sharedInstance.settingsMap[key] ?? defaultValue;
   }
 
+  /// Loading a preview contacts the linked site before the link is tapped.
+  static bool get linkPreviewsEnabled =>
+      getSetting(StorageSettingKey.KEY_LINK_PREVIEWS.name, defaultValue: true);
+
   static Future<void> saveSetting(String key, dynamic value) async {
     OXUserInfoManager.sharedInstance.settingsMap[key] = value;
     Map<String, dynamic> settingsMap = Map.from(OXUserInfoManager.sharedInstance.settingsMap);

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:ox_common/navigator/navigator.dart';
 import 'package:ox_common/utils/adapt.dart';
 import 'package:ox_common/utils/theme_color.dart';
+import 'package:ox_common/utils/user_config_tool.dart';
 import 'package:ox_common/utils/web_url_helper.dart';
 import 'package:ox_common/utils/widget_tool.dart';
 import 'package:ox_common/widgets/common_network_image.dart';
@@ -54,6 +55,7 @@ class MomentUrlWidgetState extends State<MomentUrlWidget> {
   }
 
   void _getUrlInfo() async {
+    if (!UserConfigTool.linkPreviewsEnabled) return;
     if (widget.url.contains('youtube.com') || widget.url.contains('youtu.be')) return;
     final urlPreviewDataCache = OXMomentCacheManager.sharedInstance.urlPreviewDataCache;
     PreviewData? previewData = urlPreviewDataCache[widget.url];

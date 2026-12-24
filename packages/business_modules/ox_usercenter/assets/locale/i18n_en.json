@@ -31,6 +31,7 @@
   "privacy": "Privacy and Security",
   "blocked": "Blocked",
   "blocked_users_title": "Blocked Users",
+  "link_previews": "Load Link Previews",
   "no_blocked_user": "No blocked user",
   "relays": "Relays",
   "connect_relay": "CONNECT TO RELAY",

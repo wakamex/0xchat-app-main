@@ -140,6 +140,7 @@ class _PrivacyPageState extends State<PrivacyPage> {
         isShowUnderline = true;
         rightContent = proxyInfo.socksProxyPort.toString();
         break;
+      case SecureItemType.linkPreviews:
       case SecureItemType.useTorNetwork:
         topLeft = 16.px;
         topRight = 16.px;
@@ -598,6 +599,12 @@ class _PrivacyPageState extends State<PrivacyPage> {
         break;
       case SecureItemType.useTorNetwork:
         await _toggleGlobalTor(model);
+        break;
+      case SecureItemType.linkPreviews:
+        setState(() {
+          model.switchValue = !model.switchValue;
+        });
+        UserConfigTool.saveSetting(StorageSettingKey.KEY_LINK_PREVIEWS.name, model.switchValue);
         break;
     }
   }
