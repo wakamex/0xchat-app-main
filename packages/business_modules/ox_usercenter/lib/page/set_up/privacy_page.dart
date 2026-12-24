@@ -436,10 +436,7 @@ class _PrivacyPageState extends State<PrivacyPage> {
                   text: () => 'Remove Passcode',
                   onTap: () {
                     UserConfigTool.saveSetting(StorageSettingKey.KEY_PASSCODE.name, '');
-                    model.switchValue = false;
-                    for (SecureModel model in _secureModelList) {
-                      model.switchValue = false;
-                    }
+                    _initData();
                     OXNavigator.pop(context);
                   }),
               OXCommonHintAction(
