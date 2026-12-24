@@ -177,7 +177,7 @@ class OXCImagePickerHelper {
             
             picker.selectImageBlock = { (modelList: [ZLResultModel], isSelectOriginal: Bool) in
                 if modelList.count > 0 {
-                    self.saveImageView(0, imagePHAsset: modelList, resultArr: resultArr, compressSize: compressSize, result: result)
+                    self.saveImageView(0, imagePHAsset: modelList, resultArr: resultArr, compressSize: isSelectOriginal ? Int.max : compressSize, result: result)
                 } else {
                     let arr: [Any] = []
                     result(arr)
