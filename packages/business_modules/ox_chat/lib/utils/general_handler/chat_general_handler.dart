@@ -1131,7 +1131,7 @@ extension ChatInputMoreHandlerEx on ChatGeneralHandler {
     //Open the camera or gallery based on the status indicator
     Media? res = await ImagePickerUtils.openCamera(
       cameraMimeType: CameraMimeType.photo,
-      compressSize: 1024,
+      compressSize: Platform.isAndroid ? ImagePickerUtils.noCompression : 1024,
     );
     if(res == null) return;
     final file = File(res.path ?? '');

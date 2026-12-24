@@ -19,6 +19,8 @@ import 'package:path_provider/path_provider.dart';
 ///@CheckItem Fill in by oneself
 ///@since Dart 2.3
 class ImagePickerUtils {
+  /// As [openCamera]'s compressSize: keep the photo as the camera took it, without its location (Android only)
+  static const int noCompression = 0x7fffffff;
 
   /// Choose an image or video
   ///

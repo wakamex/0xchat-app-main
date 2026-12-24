@@ -6,6 +6,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
+import android.media.ExifInterface;
 import android.media.ThumbnailUtils;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -38,6 +39,7 @@ import com.ox.ox_common.utils.MeSandboxFileEngine;
 import com.ox.ox_common.utils.PictureStyleUtil;
 import com.yalantis.ucrop.UCrop;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -58,6 +60,14 @@ public class SelectPicsActivity extends BaseActivity {
     public static final String WIDTH = "WIDTH";
     public static final String HEIGHT = "HEIGHT";
     public static final String COMPRESS_SIZE = "COMPRESS_SIZE";
+    private static final int NO_COMPRESSION = Integer.MAX_VALUE; // ImagePickerUtils.noCompression
+    private static final String[] LOCATION_TAGS = {
+            ExifInterface.TAG_GPS_LATITUDE, ExifInterface.TAG_GPS_LATITUDE_REF,
+            ExifInterface.TAG_GPS_LONGITUDE, ExifInterface.TAG_GPS_LONGITUDE_REF,
+            ExifInterface.TAG_GPS_ALTITUDE, ExifInterface.TAG_GPS_ALTITUDE_REF,
+            ExifInterface.TAG_GPS_TIMESTAMP, ExifInterface.TAG_GPS_DATESTAMP,
+            ExifInterface.TAG_GPS_PROCESSING_METHOD,
+    };
 
     public static final String SELECT_COUNT = "SELECT_COUNT";//Selectable quantity
 
@@ -164,12 +174,15 @@ public class SelectPicsActivity extends BaseActivity {
                     .setOutputCameraDir(isPhoto ? new AppPath(this).getAppDCIMDirPath() : new AppPath(this).getAppVideoDirPath())
                     .setCropEngine((enableCrop) ?
                             new ImageCropEngine(this, buildOptions(selectorStyle), width.intValue(), height.intValue()) : null)
-                    .setCompressEngine(new ImageCompressEngine(compressSize.intValue()))
+                    .setCompressEngine(compressSize.intValue() == NO_COMPRESSION ? null : new ImageCompressEngine(compressSize.intValue()))
                     .setSandboxFileEngine(new MeSandboxFileEngine()).forResultActivity(new OnResultCallbackListener<LocalMedia>() {
                 @Override
                 public void onResult(ArrayList<LocalMedia> result) {
                     if (result != null && result.size() > 0){
                         LocalMedia localMedia = result.get(0);
+                        if (isPhoto && compressSize.intValue() == NO_COMPRESSION) {
+                            removeLocation(localMedia.getAvailablePath());
+                        }
                         if ("video".equals(mimeType)){
                             long videoDuration = localMedia.getDuration()/1000;
                             if(videoDuration < videoRecordMinSecond.intValue() || videoDuration > videoRecordMaxSecond.intValue()){
@@ -282,6 +295,19 @@ public class SelectPicsActivity extends BaseActivity {
 
     }
 
+
+    // Compression drops a photo's metadata; an uncompressed one must not carry where it was taken.
+    private void removeLocation(String path) {
+        try {
+            ExifInterface exif = new ExifInterface(path);
+            for (String tag : LOCATION_TAGS) {
+                exif.setAttribute(tag, null);
+            }
+            exif.saveAttributes();
+        } catch (IOException e) {
+            Log.e("SelectPicsActivity", "Could not remove the location of a photo", e);
+        }
+    }
 
     private void handlerResult(ArrayList<LocalMedia> selectList) {
         List<Map<String, String>> paths = new ArrayList<>();
