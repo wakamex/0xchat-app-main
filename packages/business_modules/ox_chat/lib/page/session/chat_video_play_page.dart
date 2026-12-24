@@ -161,7 +161,7 @@ class _ChatVideoPlayPageState extends State<ChatVideoPlayPage> {
     _chewieController = ChewieController(
       videoPlayerController: _videoPlayerController,
       autoPlay: true,
-      looping: true,
+      looping: false,
       progressIndicatorDelay:
       bufferDelay != null ? Duration(milliseconds: bufferDelay!) : null,
       additionalOptions: (context) {
