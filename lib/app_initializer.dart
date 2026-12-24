@@ -29,7 +29,6 @@ import 'package:ox_usercenter/ox_usercenter.dart';
 import 'package:ox_wallet/ox_wallet.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:dart_ping_ios/dart_ping_ios.dart';
-import 'package:ox_chat/utils/translate_service.dart';
 
 import 'http_overrides.dart';
 import 'main.reflectable.dart';
@@ -79,13 +78,6 @@ class AppInitializer {
             } catch (e) {
               LogUtil.e('[App start] Failed to initialize Tor network manager: $e');
             }
-          });
-
-          // Preload common translation language models in background
-          // Don't await - let it run completely in background.
-          // Reads the user's translate settings, so it runs after auto-login.
-          TranslateService.preloadCommonLanguageModels().catchError((e) {
-            LogUtil.w('[App start] Failed to start translation models preload: $e');
           });
         });
 
