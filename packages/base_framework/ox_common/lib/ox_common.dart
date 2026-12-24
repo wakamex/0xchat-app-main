@@ -123,9 +123,8 @@ class OXCommon extends OXFlutterModule {
     String? nappName = extraParams?['nappName'];
     String? nappUrl = extraParams?['nappUrl'];
     String? nappId = extraParams?['nappId'];
-    // Optimized: Default to use built-in WebView instead of external browser
-    // Only use external browser if explicitly set to false
-    if (isPresentPage == false) {
+    // Web links open in the default browser; callers that need the built-in WebView pass true
+    if (isPresentPage == false || (isPresentPage == null && isLocalHtmlResource != true)) {
       final Uri uri = Uri.parse(url);
       try {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -133,7 +132,6 @@ class OXCommon extends OXFlutterModule {
         print(e.toString() + 'Cannot open $url');
       }
     } else {
-      // Default behavior: use built-in WebView
       OXNavigator.presentPage(
         context,
         (context) => CommonWebView(
