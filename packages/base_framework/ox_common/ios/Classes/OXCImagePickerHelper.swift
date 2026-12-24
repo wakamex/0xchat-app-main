@@ -28,7 +28,7 @@ class OXCImagePickerHelper {
             height = 1
         }
         let showCamera = params?["showCamera"] as? Bool ?? false
-        let isShowGif = params?["isShowGif"] as? Bool ?? false
+        let isShowGif = params?["showGif"] as? Bool ?? false
         let cameraMimeType = params?["cameraMimeType"] as? String ?? ""
         
         let configuration = ZLPhotoConfiguration.default()

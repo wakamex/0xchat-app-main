@@ -1104,7 +1104,6 @@ extension ChatInputMoreHandlerEx on ChatGeneralHandler {
       res = await ImagePickerUtils.pickerPaths(
         galleryMode: mode,
         selectCount: 9,
-        showGif: false,
         compressSize: 1024,
       );
     }else{
